@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Hasana Taqseem">
+    <title data-i18n="page-title">Hasana Taqseem | Intelligent Finance</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo-container">
+                <h1>Hasana Taqseem</h1>
+                <p class="subtitle" data-i18n="subtitle">Wealth is a mindset, not just a number.</p>
+                <div class="controls-row">
+                    <div class="language-selector">
+                        <select id="languageSelect">
+                            <option value="en">English</option>
+                            <option value="ur">اردو</option>
+                            <option value="hi">हिन्दी</option>
+                        </select>
+                    </div>
+                    <div class="currency-selector">
+                        <select id="currencySelect">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="PKR">PKR (₨)</option>
+                            <option value="INR">INR (₹)</option>
+                            <option value="AED">AED (د.إ)</option>
+                            <option value="SAR">SAR (﷼)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="header-nudge" id="headerNudge" data-i18n="nudge-default">
+                "Pay yourself first."
+            </div>
+        </header>
+
+        <!-- Quick Start Guide -->
+        <div class="quick-guide">
+            <p data-i18n="guide-text">💡 Enter your income and expenses below, then click "Analyze" to get personalized
+                financial advice.</p>
+        </div>
+
+        <main>
+            <!-- Step 1: Income & Fixed -->
+            <section class="card input-section fade-in">
+                <div class="card-header">
+                    <h2 data-i18n="section-foundation">The Foundation</h2>
+                    <span class="icon">🏛️</span>
+                </div>
+                <div class="input-group">
+                    <label for="salary" data-i18n="label-salary">Monthly Income (Salary)</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="salary" placeholder="0.00" min="0">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="fixedExpenses" data-i18n="label-fixed">Fixed Expenses (Rent, Bills,
+                        Subscriptions)</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="fixedExpenses" placeholder="0.00" min="0">
+                    </div>
+                    <small class="tip" data-i18n="tip-asset">Is that subscription an asset or a liability?</small>
+                </div>
+            </section>
+
+            <!-- Step 2: Lifestyle -->
+            <section class="card input-section fade-in" style="animation-delay: 0.1s;">
+                <div class="card-header">
+                    <h2 data-i18n="section-habits">Daily Habits</h2>
+                    <span class="icon">☕</span>
+                </div>
+                <div class="input-group">
+                    <label for="dailyExpenses" data-i18n="label-daily">Estimated Daily Spending (Food,
+                        Transport)</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="dailyExpenses" placeholder="0.00" min="0">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Debts & Goals -->
+            <section class="card input-section fade-in" style="animation-delay: 0.2s;">
+                <div class="card-header">
+                    <h2 data-i18n="section-future">The Past & The Future</h2>
+                    <span class="icon">⚖️</span>
+                </div>
+                <div class="row">
+                    <div class="input-group half">
+                        <label for="debts" data-i18n="label-debts">Total Debts</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" id="debts" placeholder="0.00" min="0">
+                        </div>
+                    </div>
+                    <div class="input-group half">
+                        <label for="savingsGoal" data-i18n="label-goal">Savings Goal</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" id="savingsGoal" placeholder="0.00" min="0">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <button id="calculateBtn" class="primary-btn" data-i18n="btn-analyze">Analyze My Finances</button>
+
+            <!-- Results Dashboard (Hidden initially) -->
+            <div id="dashboard" class="dashboard hidden">
+                <div class="section-divider">
+                    <span data-i18n="result-complete">Analysis Complete</span>
+                </div>
+
+                <!-- Principle 1: Pay Yourself First -->
+                <div class="card result-card highlight-card">
+                    <h3 data-i18n="result-pay-first">Pay Yourself First</h3>
+                    <div class="big-number" id="savingsSuggestion">$0</div>
+                    <p class="desc" data-i18n="result-pay-desc">Before bills, before food. This is for your freedom.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <!-- Spendable Advice -->
+                    <div class="card result-card">
+                        <h4 data-i18n="result-safe-spend">Safe to Spend</h4>
+                        <div class="medium-number" id="safeSpend">$0</div>
+                        <p class="sub-text" data-i18n="result-after-savings">After savings & bills</p>
+                    </div>
+
+                    <!-- Emergency Fund -->
+                    <div class="card result-card">
+                        <h4 data-i18n="result-safety-net">Safety Net Target</h4>
+                        <div class="medium-number" id="emergencyTarget">$0</div>
+                        <p class="sub-text" data-i18n="result-6-months">6 Months of Expenses</p>
+                    </div>
+                </div>
+
+                <!-- Principle: Assets vs Liabilities -->
+                <div class="card result-card asset-advice">
+                    <h3 data-i18n="result-wealth">Wealth Allocator</h3>
+                    <p id="assetStrategy">Loading strategy...</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="wealthBar" style="width: 0%"></div>
+                    </div>
+                    <p class="quote" id="dynamicQuote">"Rich people acquire assets. The poor and middle class acquire
+                        liabilities that they think are assets."</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <p data-i18n="footer-built">Built with discipline.</p>
+            <p><a href="mailto:asimgirani@.com">asimgirani@.com</a></p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((registration) => {
+                        console.log('Service Worker registered successfully:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
